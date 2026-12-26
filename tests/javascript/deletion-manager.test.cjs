@@ -284,7 +284,8 @@ for (const react of [false, true]) {
         assert.equal(w.getComputedStyle(image).position, imagePosition);
         assert.equal(w.getComputedStyle(badge).pointerEvents, 'none');
         assert.equal(w.getComputedStyle(badge).position, 'absolute');
-        assert.equal(w.getComputedStyle(badge).top, '0.35rem');
+        // 0.35rem; jsdom 30 and later report lengths in pixels, as browsers do.
+        assert.equal(w.getComputedStyle(badge).top, '5.6px');
         assert.equal(badge.querySelector('.material-icons').getAttribute('aria-hidden'), 'true');
         assert.match(badge.getAttribute('aria-label'), /Deletes in .*Pending deletion:/);
         // The native link, poster and hover controls are unchanged after the
